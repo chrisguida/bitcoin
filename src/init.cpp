@@ -1858,7 +1858,8 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
             return InitError(strprintf(_("User Agent comment (%s) contains unsafe characters."), cmt));
         uacomments.push_back(cmt);
     }
-    strSubVersion = FormatSubVersion(UA_NAME, CLIENT_VERSION, uacomments);
+    // A node posing as Libre Relay (-librerelay) does not say it is Knots
+    strSubVersion = FormatSubVersion(UA_NAME, CLIENT_VERSION, uacomments, /*base_name_only=*/args.GetBoolArg("-librerelay", false));
     if (gArgs.IsArgSet("-uaspoof")) {
         std::string uaspoof_val = gArgs.GetArg("-uaspoof", "");
         if (uaspoof_val == "0" || uaspoof_val.empty()) {
