@@ -2878,13 +2878,13 @@ void CConnman::ThreadOpenConnections(const std::vector<std::string> connect, Spa
             // (similar to how we deal with extra outbound peers).
             next_extra_block_relay = now + rng.rand_exp_duration(EXTRA_BLOCK_RELAY_ONLY_PEER_INTERVAL);
             conn_type = ConnectionType::BLOCK_RELAY;
-        } else if (nOutboundLibreRelay < m_max_outbound_libre_relay) {
-            conn_type = ConnectionType::LIBRE_RELAY;
-            libre = true;
         } else if (now > next_feeler) {
             next_feeler = now + rng.rand_exp_duration(FEELER_INTERVAL);
             conn_type = ConnectionType::FEELER;
             fFeeler = true;
+        } else if (nOutboundLibreRelay < m_max_outbound_libre_relay) {
+            conn_type = ConnectionType::LIBRE_RELAY;
+            libre = true;
         } else if (nOutboundFullRelay == m_max_outbound_full_relay &&
                    m_max_outbound_full_relay == MAX_OUTBOUND_FULL_RELAY_CONNECTIONS &&
                    now > next_extra_network_peer &&

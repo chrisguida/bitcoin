@@ -68,6 +68,8 @@ static const unsigned int MAX_SUBVERSION_LENGTH = 256;
 static const int MAX_OUTBOUND_FULL_RELAY_CONNECTIONS = 8;
 /** Maximum number of automatic libre-relay peers */
 static const int MAX_LIBRE_RELAY_CONNECTIONS = 4;
+/** Default for -librerelay */
+static constexpr bool DEFAULT_LIBRERELAY{false};
 /** Maximum number of addnode outgoing nodes */
 static const int MAX_ADDNODE_CONNECTIONS = 8;
 /** Maximum number of block-relay-only outgoing connections */
