@@ -93,6 +93,8 @@ public:
         //! a test-only option).
         uint32_t max_headers_result{MAX_HEADERS_RESULTS};
         unsigned int maxstaleoutbound{DEFAULT_MAXSTALEOUTBOUND};
+        //! Whether to give a transaction back to the peer that announced it (-librerelay)
+        bool return_announced_txs{DEFAULT_LIBRERELAY};
     };
 
     static std::unique_ptr<PeerManager> make(CConnman& connman, AddrMan& addrman,
