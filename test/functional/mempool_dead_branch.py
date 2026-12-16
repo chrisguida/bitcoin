@@ -31,10 +31,10 @@ class DeadBranchTest(BitcoinTestFramework):
         self.num_nodes = 5
         self.extra_args = [
             [],  # the framework passes -corepolicy, which accepts non-standard carriers
-            ["-corepolicy=0"],  # the Knots default
-            ["-corepolicy=0", "-rejectdeadbranches=0"],
-            ["-corepolicy=0", "-acceptnonstddatacarrier=1"],
-            ["-corepolicy=0", "-acceptnonstddatacarrier=1", "-rejectdeadbranches=0"],
+            ["-corepolicy=0", "-rejectunknowninputscripts=0"],  # the Knots default
+            ["-corepolicy=0", "-rejectunknowninputscripts=0", "-rejectdeadbranches=0"],
+            ["-corepolicy=0", "-rejectunknowninputscripts=0", "-acceptnonstddatacarrier=1"],
+            ["-corepolicy=0", "-rejectunknowninputscripts=0", "-acceptnonstddatacarrier=1", "-rejectdeadbranches=0"],
         ]
 
     def spend(self, witness_script):

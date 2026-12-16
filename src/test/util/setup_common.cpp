@@ -30,6 +30,7 @@
 #include <noui.h>
 #include <policy/coin_age_priority.h>
 #include <policy/fees.h>
+#include <policy/settings.h>
 #include <pow.h>
 #include <random.h>
 #include <rpc/blockchain.h>
@@ -113,6 +114,7 @@ BasicTestingSetup::BasicTestingSetup(const ChainType chainType, TestOpts opts)
     if constexpr (!G_FUZZING) {
         SeedRandomForTest(SeedRand::FIXED_SEED);
     }
+    g_reject_unknown_scripts = false; // as -rejectunknowninputscripts=0 below, for the tests that never read the options
     m_node.shutdown_signal = &m_interrupt;
     m_node.shutdown_request = [this]{ return m_interrupt(); };
     m_node.args = &gArgs;
@@ -120,6 +122,7 @@ BasicTestingSetup::BasicTestingSetup(const ChainType chainType, TestOpts opts)
         {
             "dummy",
             "-printtoconsole=0",
+            "-rejectunknowninputscripts=0", // on by default in Garbageman; the tests of other rules run without it
             "-logsourcelocations",
             "-logtimemicros",
             "-logthreadnames",

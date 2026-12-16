@@ -5,7 +5,7 @@ into *known shapes* and unknown ones. With `-rejectunknowninputscripts=1`, unkno
 refused, and the public keys and hashes in a known shape that no witness item proves are counted as
 data carrier bytes past a small allowance. Both rules live in `src/policy/scriptshape.cpp`.
 
-The option is off by default. Off, neither rule applies: every script relays as it did before, and
+The option is on by default in Garbageman (`-rejectunknowninputscripts=0` turns it off). Off, neither rule applies: every script relays as it did before, and
 nothing is counted.
 
 ## Why
