@@ -93,6 +93,7 @@ class UnifiedSighashTest(BitcoinTestFramework):
         args = [
             f"-testactivationheight=blake2b@{ACTIVATION_HEIGHT}",
             "-corepolicy=0",
+            "-rejectunknowninputscripts=0",
         ]
         self.extra_args = [args, list(args)]
 

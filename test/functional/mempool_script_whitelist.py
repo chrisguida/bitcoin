@@ -77,15 +77,16 @@ def new_key(compressed=True):
 
 class ScriptWhitelistTest(BitcoinTestFramework):
     def set_test_params(self):
-        self.num_nodes = 3
+        self.num_nodes = 4
         self.setup_clean_chain = True
-        # The shape policy is off by default, and the framework's -corepolicy soft-sets the datacarrier count off;
+        # The framework's -corepolicy soft-sets the shape policy and the datacarrier count off;
         # set both explicitly. Node 1 leaves the shape policy off, so its verdicts are those of the existing rules.
         knots = ["-datacarrierfullcount=1", "-acceptnonstddatacarrier=0", "-datacarriersize=83", "-datacarriercost=1"]
         self.extra_args = [
             knots + ["-rejectunknowninputscripts=1"],
             knots + ["-rejectunknowninputscripts=0", "-debug=mempool"],
             knots + ["-rejectunknowninputscripts=1", "-unprovenfieldallowance=14"],
+            knots + ["-corepolicy=0"],  # Garbageman: the shape policy is on unless it is turned off
         ]
 
     def fund(self, spk, n=1, mature=1):
@@ -208,7 +209,10 @@ class ScriptWhitelistTest(BitcoinTestFramework):
         self.check("BIP 199 RIPEMD160 HTLC claim", self.p2wsh_tx(htlc, lambda h: [ecdsa(k1, h), pk1, secret, b"\x01"]), [UNKNOWN, None, UNKNOWN])
         # ten fake keys behind a dropped item: #422 lets ten unproven keys through, so with the policy off it relays
         ten_fakes = CScript([OP_DROP, OP_1] + [fake_key(i) for i in range(10)] + [pk1, 11, OP_CHECKMULTISIG])
-        self.check("unknown 1-of-11 carrier", self.p2wsh_tx(ten_fakes, lambda h: [b"", ecdsa(k1, h), b"\x01"]), [UNKNOWN, None, UNKNOWN])
+        carrier = self.p2wsh_tx(ten_fakes, lambda h: [b"", ecdsa(k1, h), b"\x01"])
+        self.check("unknown 1-of-11 carrier", carrier, [UNKNOWN, None, UNKNOWN])
+        self.log.info("Garbageman: the policy is on by default (node 3)")
+        assert_equal(self.nodes[3].testmempoolaccept([carrier.serialize().hex()])[0]["reject-reason"], UNKNOWN)
 
         self.log.info("A fee under the min relay fee is refused before the input scripts are analyzed")
         free = self.p2wsh_tx(ten_fakes, lambda h: [b"", ecdsa(k1, h), b"\x01"], fee=0)

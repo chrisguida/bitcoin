@@ -59,8 +59,8 @@ static constexpr CAmount CORE_INCREMENTAL_RELAY_FEE{100};
 /** Default for -maxscriptsize */
 static constexpr unsigned int DEFAULT_SCRIPT_SIZE_POLICY_LIMIT{1650};
 /** Default for -rejectunknowninputscripts: refuse input scripts that are not a known shape and count the unproven
- *  fields of known ones as datacarrier bytes (see policy/scriptshape.h). Off, neither applies. */
-static constexpr bool DEFAULT_REJECT_UNKNOWN_SCRIPTS{false};
+ *  fields of known ones as datacarrier bytes (see policy/scriptshape.h). Off, neither applies. On in Garbageman. */
+static constexpr bool DEFAULT_REJECT_UNKNOWN_SCRIPTS{true};
 /** Default for -bytespersigop */
 static constexpr unsigned int DEFAULT_BYTES_PER_SIGOP{20};
 /** Default for -bytespersigopstrict */
